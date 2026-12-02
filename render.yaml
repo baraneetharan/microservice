@@ -4,62 +4,66 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    plan: free   # or starter
+    plan: starter
     envVars:
       - key: SERVICE
         value: configserver
-      # add other config server vars
+      - key: PORT
+        value: "8888"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx300m"
 
   - type: pserv
     name: eurekaserver
     runtime: docker
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    plan: free
+    plan: starter
     envVars:
       - key: SERVICE
         value: eurekaserver
+      - key: PORT
+        value: "8761"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx300m"
+      - key: CONFIG_HOSTPORT
+        fromService: { name: configserver, type: pserv, property: hostport }
 
   - type: pserv
     name: productservice
     runtime: docker
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    plan: free
+    plan: starter
     envVars:
       - key: SERVICE
         value: productservice
-      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        fromService:
-          name: eurekaserver
-          type: pserv
-          property: hostport
-      - key: SPRING_CLOUD_CONFIG_URI
-        fromService:
-          name: configserver
-          type: pserv
-          property: hostport
+      - key: PORT
+        value: "8081"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx300m"
+      - key: EUREKA_HOSTPORT
+        fromService: { name: eurekaserver, type: pserv, property: hostport }
+      - key: CONFIG_HOSTPORT
+        fromService: { name: configserver, type: pserv, property: hostport }
 
-  # Same pattern for orderservice...
   - type: pserv
     name: orderservice
     runtime: docker
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    plan: free
+    plan: starter
     envVars:
       - key: SERVICE
         value: orderservice
-      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        fromService:
-          name: eurekaserver
-          type: pserv
-          property: hostport
-      - key: SPRING_CLOUD_CONFIG_URI
-        fromService:
-          name: configserver
-          type: pserv
-          property: hostport
+      - key: PORT
+        value: "8082"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx300m"
+      - key: EUREKA_HOSTPORT
+        fromService: { name: eurekaserver, type: pserv, property: hostport }
+      - key: CONFIG_HOSTPORT
+        fromService: { name: configserver, type: pserv, property: hostport }
 
   - type: web
     name: gatewayservice
@@ -70,13 +74,11 @@ services:
     envVars:
       - key: SERVICE
         value: gatewayservice
-      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        fromService:
-          name: eurekaserver
-          type: pserv
-          property: hostport
-      - key: SPRING_CLOUD_CONFIG_URI
-        fromService:
-          name: configserver
-          type: pserv
-          property: hostport
+      - key: PORT
+        value: "8080"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx300m"
+      - key: EUREKA_HOSTPORT
+        fromService: { name: eurekaserver, type: pserv, property: hostport }
+      - key: CONFIG_HOSTPORT
+        fromService: { name: configserver, type: pserv, property: hostport }
