@@ -1,25 +1,22 @@
-
-#
-# Build stage
-#
-FROM eclipse-temurin:25-jdk AS build
-
+# ---------- Build stage ----------
+FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /app
 
-COPY . .
+COPY pom.xml .
+RUN mvn -q dependency:go-offline
 
-RUN chmod +x mvnw
-RUN ./mvnw clean install -DskipTests
+COPY src ./src
+RUN mvn -q clean package -DskipTests
 
-#
-# Package stage
-#
-FROM eclipse-temurin:25-jdk
-
+# ---------- Run stage ----------
+FROM eclipse-temurin:25-jre
 WORKDIR /app
 
-COPY --from=build /app/target/*.jar eurekaservice.jar
+RUN useradd --system --no-create-home appuser
+COPY --from=build /app/target/*.jar app.jar
+RUN chown appuser:appuser app.jar
+USER appuser
 
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+UseSerialGC"
 EXPOSE 8080
-
-ENTRYPOINT ["java","-jar","eurekaservice.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]

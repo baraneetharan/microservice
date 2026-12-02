@@ -1,84 +1,100 @@
 services:
+  # ---------- Config Server ----------
   - type: pserv
     name: configserver
     runtime: docker
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
+    dockerfilePath: ./configserver/Dockerfile
+    dockerContext: ./configserver
     plan: starter
     envVars:
-      - key: SERVICE
-        value: configserver
       - key: PORT
         value: "8888"
       - key: JAVA_TOOL_OPTIONS
         value: "-Xmx300m"
 
+  # ---------- Eureka Server ----------
   - type: pserv
     name: eurekaserver
     runtime: docker
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
+    dockerfilePath: ./eurekaserver/Dockerfile
+    dockerContext: ./eurekaserver
     plan: starter
     envVars:
-      - key: SERVICE
-        value: eurekaserver
       - key: PORT
         value: "8761"
       - key: JAVA_TOOL_OPTIONS
         value: "-Xmx300m"
       - key: CONFIG_HOSTPORT
-        fromService: { name: configserver, type: pserv, property: hostport }
+        fromService:
+          name: configserver
+          type: pserv
+          property: hostport
 
+  # ---------- Product Service ----------
   - type: pserv
     name: productservice
     runtime: docker
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
+    dockerfilePath: ./productservice/Dockerfile
+    dockerContext: ./productservice
     plan: starter
     envVars:
-      - key: SERVICE
-        value: productservice
       - key: PORT
         value: "8081"
       - key: JAVA_TOOL_OPTIONS
         value: "-Xmx300m"
       - key: EUREKA_HOSTPORT
-        fromService: { name: eurekaserver, type: pserv, property: hostport }
+        fromService:
+          name: eurekaserver
+          type: pserv
+          property: hostport
       - key: CONFIG_HOSTPORT
-        fromService: { name: configserver, type: pserv, property: hostport }
+        fromService:
+          name: configserver
+          type: pserv
+          property: hostport
 
+  # ---------- Order Service ----------
   - type: pserv
     name: orderservice
     runtime: docker
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
+    dockerfilePath: ./orderservice/Dockerfile
+    dockerContext: ./orderservice
     plan: starter
     envVars:
-      - key: SERVICE
-        value: orderservice
       - key: PORT
         value: "8082"
       - key: JAVA_TOOL_OPTIONS
         value: "-Xmx300m"
       - key: EUREKA_HOSTPORT
-        fromService: { name: eurekaserver, type: pserv, property: hostport }
+        fromService:
+          name: eurekaserver
+          type: pserv
+          property: hostport
       - key: CONFIG_HOSTPORT
-        fromService: { name: configserver, type: pserv, property: hostport }
+        fromService:
+          name: configserver
+          type: pserv
+          property: hostport
 
+  # ---------- API Gateway (public) ----------
   - type: web
     name: gatewayservice
     runtime: docker
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
+    dockerfilePath: ./gatewayservice/Dockerfile
+    dockerContext: ./gatewayservice
     plan: free
     envVars:
-      - key: SERVICE
-        value: gatewayservice
       - key: PORT
         value: "8080"
       - key: JAVA_TOOL_OPTIONS
         value: "-Xmx300m"
       - key: EUREKA_HOSTPORT
-        fromService: { name: eurekaserver, type: pserv, property: hostport }
+        fromService:
+          name: eurekaserver
+          type: pserv
+          property: hostport
       - key: CONFIG_HOSTPORT
-        fromService: { name: configserver, type: pserv, property: hostport }
+        fromService:
+          name: configserver
+          type: pserv
+          property: hostport
