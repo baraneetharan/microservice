@@ -41,6 +41,25 @@ services:
           property: hostport
 
   # Same pattern for orderservice...
+  - type: pserv
+    name: orderservice
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: SERVICE
+        value: orderservice
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        fromService:
+          name: eurekaserver
+          type: pserv
+          property: hostport
+      - key: SPRING_CLOUD_CONFIG_URI
+        fromService:
+          name: configserver
+          type: pserv
+          property: hostport
 
   - type: web
     name: gatewayservice
