@@ -18,7 +18,7 @@ FROM eclipse-temurin:25-jdk
 
 WORKDIR /app
 
-COPY --from=build /app/target/eurekaservice-0.0.1-SNAPSHOT.jar eurekaservice.jar
+COPY --from=build /app/target/*.jar eurekaservice.jar
 
 EXPOSE 8080
 

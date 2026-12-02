@@ -18,7 +18,7 @@ FROM eclipse-temurin:25-jdk
 
 WORKDIR /app
 
-COPY --from=build /app/target/orderservice-0.0.1-SNAPSHOT.jar orderservice.jar
+COPY --from=build /app/target/*.jar orderservice.jar
 
 EXPOSE 8080
 
