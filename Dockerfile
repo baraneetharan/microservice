@@ -17,6 +17,10 @@ FROM eclipse-temurin:25-jre
 ARG SERVICE=orderservice
 WORKDIR /app
 
+# Container-to-container defaults. These can still be overridden at runtime.
+ENV SPRING_CONFIG_IMPORT=optional:configserver:http://configserver:8888 \
+    EUREKA_SERVER_URL=http://eurekaserver:8761/eureka/
+
 COPY --from=build /workspace/${SERVICE}/target/*.jar /app/app.jar
 
 EXPOSE 8080 8081 8082 8761 8888
