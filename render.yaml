@@ -1,0 +1,63 @@
+services:
+  - type: pserv
+    name: configserver
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free   # or starter
+    envVars:
+      - key: SERVICE
+        value: configserver
+      # add other config server vars
+
+  - type: pserv
+    name: eurekaserver
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: SERVICE
+        value: eurekaserver
+
+  - type: pserv
+    name: productservice
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: SERVICE
+        value: productservice
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        fromService:
+          name: eurekaserver
+          type: pserv
+          property: hostport
+      - key: SPRING_CLOUD_CONFIG_URI
+        fromService:
+          name: configserver
+          type: pserv
+          property: hostport
+
+  # Same pattern for orderservice...
+
+  - type: web
+    name: gatewayservice
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: SERVICE
+        value: gatewayservice
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        fromService:
+          name: eurekaserver
+          type: pserv
+          property: hostport
+      - key: SPRING_CLOUD_CONFIG_URI
+        fromService:
+          name: configserver
+          type: pserv
+          property: hostport
