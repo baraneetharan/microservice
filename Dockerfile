@@ -1,17 +1,20 @@
-ARG SERVICE
+ARG SERVICE=orderservice
 
 FROM maven:3.9-eclipse-temurin-25 AS build
-ARG SERVICE
+ARG SERVICE=orderservice
 WORKDIR /workspace
 
-COPY ${SERVICE}/pom.xml ${SERVICE}/pom.xml
-RUN mvn -B -f ${SERVICE}/pom.xml dependency:go-offline
+COPY . .
+RUN test -f "${SERVICE}/pom.xml" \
+    && test -d "${SERVICE}/src" \
+    || (echo "SERVICE must name a folder containing pom.xml and src" && exit 1)
 
-COPY ${SERVICE}/src ${SERVICE}/src
-RUN mvn -B -f ${SERVICE}/pom.xml clean package -DskipTests
+WORKDIR /workspace/${SERVICE}
+RUN mvn -B dependency:go-offline \
+    && mvn -B clean package -DskipTests
 
 FROM eclipse-temurin:25-jre
-ARG SERVICE
+ARG SERVICE=orderservice
 WORKDIR /app
 
 COPY --from=build /workspace/${SERVICE}/target/*.jar /app/app.jar
