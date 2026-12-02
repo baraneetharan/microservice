@@ -1,0 +1,86 @@
+services:
+  configserver:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: configserver
+    environment:
+      CONFIG_REPO_URI: https://github.com/baraneetharan/microservices-config.git
+    ports:
+      - "8888:8888"
+    networks:
+      - microservice-network
+
+  eurekaserver:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: eurekaserver
+    environment:
+      SPRING_CONFIG_IMPORT: optional:configserver:http://configserver:8888
+    depends_on:
+      - configserver
+    ports:
+      - "8761:8761"
+    networks:
+      - microservice-network
+
+  productservice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: productservice
+    environment:
+      SPRING_CONFIG_IMPORT: optional:configserver:http://configserver:8888
+      EUREKA_SERVER_URL: http://eurekaserver:8761/eureka/
+    depends_on:
+      - configserver
+      - eurekaserver
+    ports:
+      - "8081:8081"
+    networks:
+      - microservice-network
+
+  orderservice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: orderservice
+    environment:
+      SPRING_CONFIG_IMPORT: optional:configserver:http://configserver:8888
+      EUREKA_SERVER_URL: http://eurekaserver:8761/eureka/
+    depends_on:
+      - configserver
+      - eurekaserver
+      - productservice
+    ports:
+      - "8082:8082"
+    networks:
+      - microservice-network
+
+  gatewayservice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: gatewayservice
+    environment:
+      SPRING_CONFIG_IMPORT: optional:configserver:http://configserver:8888
+      EUREKA_SERVER_URL: http://eurekaserver:8761/eureka/
+    depends_on:
+      - configserver
+      - eurekaserver
+      - productservice
+      - orderservice
+    ports:
+      - "8080:8080"
+    networks:
+      - microservice-network
+
+networks:
+  microservice-network:
+    driver: bridge

@@ -5,8 +5,7 @@ spring:
     config:
       server:
         git:
-          # uri: ${CONFIG_REPO_URI}
-          uri: https://github.com/baraneetharan/microservices-config.git
+          uri: ${CONFIG_REPO_URI:https://github.com/baraneetharan/microservices-config.git}
           default-label: main
 
 server:

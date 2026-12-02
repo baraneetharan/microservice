@@ -2,7 +2,7 @@ spring:
   application:
     name: orderservice
   config:
-    import: "configserver:http://localhost:8888"    
+    import: "${SPRING_CONFIG_IMPORT:configserver:http://localhost:8888}"
 server:
   port: 8082
 # product:
@@ -11,7 +11,7 @@ server:
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
 management:
   endpoints:
     web:

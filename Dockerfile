@@ -1,21 +1,20 @@
+ARG SERVICE
+
 FROM maven:3.9-eclipse-temurin-25 AS build
-
-ARG SERVICE=orderservice
+ARG SERVICE
 WORKDIR /workspace
-COPY . .
 
-RUN test -f "$SERVICE/pom.xml" \
-    && test -d "$SERVICE/src" \
-    || (echo "SERVICE must name a folder containing pom.xml and src" && exit 1)
+COPY ${SERVICE}/pom.xml ${SERVICE}/pom.xml
+RUN mvn -B -f ${SERVICE}/pom.xml dependency:go-offline
 
-WORKDIR /workspace/${SERVICE}
-RUN mvn -q dependency:go-offline \
-    && mvn -q clean package -DskipTests
+COPY ${SERVICE}/src ${SERVICE}/src
+RUN mvn -B -f ${SERVICE}/pom.xml clean package -DskipTests
 
 FROM eclipse-temurin:25-jre
-
-ARG SERVICE=orderservice
+ARG SERVICE
 WORKDIR /app
-COPY --from=build /workspace/${SERVICE}/target/*.jar app.jar
 
-ENTRYPOINT ["java", "-jar", "app.jar"]
+COPY --from=build /workspace/${SERVICE}/target/*.jar /app/app.jar
+
+EXPOSE 8080 8081 8082 8761 8888
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
