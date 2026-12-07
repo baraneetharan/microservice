@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: productservice
+  profiles:
+    default: dev
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL} 
+server:
+  port: ${PORT:8081} 
+eureka:
+  client:
+    enabled: true
+    register-with-eureka: true
+    fetch-registry: true
+    serviceUrl:
+      defaultZone: ${EUREKA_URL} 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
