@@ -56,7 +56,7 @@ services:
     healthCheckPath: /actuator/health
     envVars:
       - key: CONFIG_SERVER_URL
-        value: "https://config-server-1kia.onrender.com"
+        value: "https://configserver-1kia.onrender.com"
 
       - key: EUREKA_URL
-        value: "https://eureka-server-1kia.onrender.com/eureka/"
+        value: "https://eurekaserver-1kia.onrender.com/eureka/"
