@@ -37,7 +37,7 @@ services:
         value: "https://configserver-qkjs.onrender.com"
 
       - key: EUREKA_URL
-        value: "https://eurekaserver-qkjs.onrender.com/eureka/"
+        value: "https://eurekaserver-4iji.onrender.com/eureka/"
 
   # 4. Order Service
   - type: web
@@ -54,7 +54,7 @@ services:
         value: "https://configserver-qkjs.onrender.com"
 
       - key: EUREKA_URL
-        value: "https://eurekaserver-qkjs.onrender.com/eureka/"
+        value: "https://eurekaserver-4iji.onrender.com/eureka/"
 
   # 5. Gateway Service
   - type: web
@@ -71,4 +71,4 @@ services:
         value: "https://configserver-qkjs.onrender.com"
 
       - key: EUREKA_URL
-        value: "https://eurekaserver-qkjs.onrender.com/eureka/"
+        value: "https://eurekaserver-4iji.onrender.com/eureka/"
