@@ -1,37 +1,28 @@
 server:
-  port: 8080
-
+  port: ${PORT:8080}
+ 
 spring:
   application:
-    name: gatewayservice
+    name: gateway-service
+  profiles:
+    active: dev
   config:
-    import: "${SPRING_CONFIG_IMPORT:configserver:http://localhost:8888}"
-  cloud:
-    gateway:
-      server:
-        webmvc:
-          routes:
-            - id: product-service
-              uri: lb://productservice
-              predicates:
-                - Path=/api/products/**
-              filters:
-                - StripPrefix=1
-
-            - id: order-service
-              uri: lb://orderservice
-              predicates:
-                - Path=/api/orders/**
-              filters:
-                - StripPrefix=1
-
+    import: "configserver:${CONFIG_SERVER_URL}"
+ 
 eureka:
   client:
+    enabled: true
+    register-with-eureka: true
+    fetch-registry: true
     service-url:
-      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
-
+      defaultZone: ${EUREKA_URL}
+ 
 management:
   endpoints:
     web:
       exposure:
         include: health,info
+  endpoint:
+    health:
+      show-details: always
+ 
