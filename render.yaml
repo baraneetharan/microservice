@@ -6,14 +6,14 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    rootDir: config-server
+    rootDir: configserver
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /actuator/health
 
   # 2. Eureka Server
   - type: web
-    name: eureka-server
+    name: eurekaserver
     runtime: docker
     plan: free
     region: singapore
@@ -24,7 +24,7 @@ services:
 
   # 3. Product Service
   - type: web
-    name: product-service
+    name: productservice
     runtime: docker
     plan: free
     region: singapore
@@ -35,7 +35,7 @@ services:
 
   # 4. Order Service
   - type: web
-    name: order-service
+    name: orderservice
     runtime: docker
     plan: free
     region: singapore
@@ -46,7 +46,7 @@ services:
 
   # 5. Gateway Service
   - type: web
-    name: gateway-service
+    name: gatewayservice
     runtime: docker
     plan: free
     region: singapore
