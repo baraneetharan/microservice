@@ -18,5 +18,5 @@ RUN chown appuser:appuser app.jar
 USER appuser
 
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+UseSerialGC"
-EXPOSE 8080
+EXPOSE 8888
 ENTRYPOINT ["java", "-jar", "app.jar"]
