@@ -2,7 +2,7 @@
 services:
   # 1. Config Server
   - type: web
-    name: config-server
+    name: configserver
     runtime: docker
     plan: free
     region: singapore
@@ -17,7 +17,7 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    rootDir: eureka-server
+    rootDir: eurekaserver
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /actuator/health
@@ -28,7 +28,7 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    rootDir: product-service
+    rootDir: productservice
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /actuator/health
@@ -39,7 +39,7 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    rootDir: order-service
+    rootDir: orderservice
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /actuator/health
@@ -50,7 +50,7 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    rootDir: gateway-service
+    rootDir: gatewayservice
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /actuator/health
