@@ -32,6 +32,12 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /actuator/health
+    envVars:
+      - key: CONFIG_SERVER_URL
+        value: "https://configserver-qkjs.onrender.com"
+
+      - key: EUREKA_URL
+        value: "https://eurekaserver-qkjs.onrender.com/eureka/"
 
   # 4. Order Service
   - type: web
@@ -43,6 +49,12 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /actuator/health
+    envVars:
+      - key: CONFIG_SERVER_URL
+        value: "https://configserver-qkjs.onrender.com"
+
+      - key: EUREKA_URL
+        value: "https://eurekaserver-qkjs.onrender.com/eureka/"
 
   # 5. Gateway Service
   - type: web
