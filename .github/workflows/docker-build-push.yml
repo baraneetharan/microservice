@@ -21,27 +21,27 @@ jobs:
       - name: Build Config Server
         run: |
           docker build -t config-server:${{ github.sha }} \
-            -f config-server/Dockerfile config-server
+            -f config-server/Dockerfile configserver
 
       - name: Build Eureka Server
         run: |
           docker build -t eureka-server:${{ github.sha }} \
-            -f eureka-server/Dockerfile eureka-server
+            -f eureka-server/Dockerfile eurekaserver
 
       - name: Build Product Service
         run: |
           docker build -t product-service:${{ github.sha }} \
-            -f product-service/Dockerfile product-service
+            -f product-service/Dockerfile productservice
 
       - name: Build Order Service
         run: |
           docker build -t order-service:${{ github.sha }} \
-            -f order-service/Dockerfile order-service
+            -f order-service/Dockerfile orderservice
 
       - name: Build Gateway Service
         run: |
           docker build -t gateway-service:${{ github.sha }} \
-            -f gateway-service/Dockerfile gateway-service
+            -f gateway-service/Dockerfile gatewayservice
 
   push:
     name: Push Images to Docker Hub
