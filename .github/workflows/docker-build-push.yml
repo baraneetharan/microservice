@@ -61,30 +61,30 @@ jobs:
 
       - name: Build and Push Config Server
         run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/config-server:${{ github.sha }} \
-            -f config-server/Dockerfile config-server
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/config-server:${{ github.sha }}
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/configserver:${{ github.sha }} \
+            -f configserver/Dockerfile configserver
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/configserver:${{ github.sha }}
 
       - name: Build and Push Eureka Server
         run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/eureka-server:${{ github.sha }} \
-            -f eureka-server/Dockerfile eureka-server
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/eureka-server:${{ github.sha }}
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/eurekaserver:${{ github.sha }} \
+            -f eurekaserver/Dockerfile eurekaserver
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/eurekaserver:${{ github.sha }}
 
       - name: Build and Push Product Service
         run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/product-service:${{ github.sha }} \
-            -f product-service/Dockerfile product-service
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/product-service:${{ github.sha }}
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/productservice:${{ github.sha }} \
+            -f productservice/Dockerfile productservice
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/productservice:${{ github.sha }}
 
       - name: Build and Push Order Service
         run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/order-service:${{ github.sha }} \
-            -f order-service/Dockerfile order-service
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/order-service:${{ github.sha }}
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/orderservice:${{ github.sha }} \
+            -f orderservice/Dockerfile orderservice
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/orderservice:${{ github.sha }}
 
       - name: Build and Push Gateway Service
         run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/gateway-service:${{ github.sha }} \
-            -f gateway-service/Dockerfile gateway-service
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/gateway-service:${{ github.sha }}
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/gatewayservice:${{ github.sha }} \
+            -f gatewayservice/Dockerfile gatewayservice
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/gatewayservice:${{ github.sha }}
